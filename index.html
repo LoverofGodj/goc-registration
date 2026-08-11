@@ -277,7 +277,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 <script>
 
   // ====================================================
@@ -339,6 +339,10 @@
     }
 
     try {
+
+      if (typeof QRCode === "undefined"){
+        throw new Error("QR code library failed to load. Please check your internet connection and try again.");
+      }
 
       const attendeeId = uuidv4();
 
