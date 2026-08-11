@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GOC 2026: The Emergence — Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170F26;
+    --panel:#221533;
+    --panel-border:#3A2A5C;
+    --gold:#D4AF37;
+    --gold-soft:#E8CE79;
+    --text:#F1ECFF;
+    --text-dim:#B7A9D6;
+    --error:#FF8A8A;
+    --ok:#8FE3B0;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(212,175,55,0.10), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    padding:32px 16px 64px;
+  }
+
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  .crest{
+    display:flex;
+    justify-content:center;
+    margin-bottom:14px;
+  }
+
+  .crest svg{ width:40px; height:40px; }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(28px, 6vw, 40px);
+    letter-spacing:0.02em;
+    text-align:center;
+    margin:0 0 6px;
+    color:var(--gold-soft);
+  }
+
+  .subtitle{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:15px;
+    margin:0 0 28px;
+    letter-spacing:0.01em;
+  }
+
+  .divider{
+    width:64px;
+    height:2px;
+    margin:0 auto 32px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  form, .result-card{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:14px;
+    padding:26px 22px;
+  }
+
+  label{
+    display:block;
+    font-size:13px;
+    color:var(--text-dim);
+    margin:0 0 6px;
+    letter-spacing:0.02em;
+  }
+
+  .field{ margin-bottom:16px; }
+
+  input, select{
+    width:100%;
+    background:#170F26;
+    border:1px solid var(--panel-border);
+    border-radius:8px;
+    padding:12px 13px;
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s ease;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+
+  input:focus, select:focus{
+    border-color:var(--gold);
+  }
+
+  input::placeholder{ color:#5f5480; }
+
+  .row2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  button[type="submit"]{
+    width:100%;
+    margin-top:6px;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:var(--gold);
+    color:#170F26;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+
+  button[type="submit"]:hover{ background:var(--gold-soft); }
+  button[type="submit"]:active{ transform:scale(0.99); }
+
+  button[type="submit"]:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+  }
+
+  .msg{
+    margin-top:14px;
+    font-size:13.5px;
+    line-height:1.5;
+    padding:10px 12px;
+    border-radius:8px;
+    display:none;
+  }
+
+  .msg.show{ display:block; }
+  .msg.error{ background:rgba(255,138,138,0.10); color:var(--error); border:1px solid rgba(255,138,138,0.3); }
+  .msg.ok{ background:rgba(143,227,176,0.10); color:var(--ok); border:1px solid rgba(143,227,176,0.3); }
+
+  .result-card{
+    text-align:center;
+    display:none;
+  }
+
+  .result-card.show{ display:block; }
+
+  .result-card .code{
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px;
+    color:var(--gold-soft);
+    margin:4px 0 18px;
+    letter-spacing:0.03em;
+  }
+
+  .result-card img{
+    width:220px;
+    height:220px;
+    border-radius:10px;
+    background:#fff;
+    padding:10px;
+    margin-bottom:18px;
+  }
+
+  .result-card a.download{
+    display:inline-block;
+    width:100%;
+    padding:13px;
+    border-radius:8px;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    text-decoration:none;
+    font-weight:500;
+    font-size:14.5px;
+  }
+
+  .footnote{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--text-dim);
+    margin-top:18px;
+    line-height:1.5;
+  }
+
+  #formSection.hide{ display:none; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="crest">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L14.5 8.5L21 9.3L16 13.7L17.5 20.5L12 16.8L6.5 20.5L8 13.7L3 9.3L9.5 8.5L12 2Z"
+            stroke="#D4AF37" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <h1>GOC 2026 : THE EMERGENCE</h1>
+  <p class="subtitle">Register your attendance</p>
+  <div class="divider"></div>
+
+  <div id="formSection">
+    <form id="regForm">
+
+      <div class="field">
+        <label for="fullname">Full name</label>
+        <input id="fullname" required placeholder="Your full name" />
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" required placeholder="080..." inputmode="tel" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@email.com" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="church">Church</label>
+        <input id="church" placeholder="Your church" />
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="school">School</label>
+          <input id="school" placeholder="Your school" />
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <input id="state" placeholder="Your state" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="zone">Zone</label>
+        <input id="zone" placeholder="Your zone" />
+      </div>
+
+      <button type="submit" id="submitBtn">Register</button>
+
+      <div class="msg" id="msgBox"></div>
+
+    </form>
+  </div>
+
+  <div class="result-card" id="resultCard">
+    <p style="color:var(--text-dim); margin:0 0 4px; font-size:13.5px;">Your GOC ID</p>
+    <div class="code" id="resultCode"></div>
+    <img id="resultQr" alt="Your QR code" />
+    <a class="download" id="downloadBtn" download>Download QR Code</a>
+    <div class="msg" id="emailMsg"></div>
+  </div>
+
+  <p class="footnote">
+    📌 Save this QR code — you'll need it to check in at the camp.
+  </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+
+  // ====================================================
+  // CONFIG — fill these in for your project
+  // ====================================================
+
+  const SUPABASE_URL = "https://hfoulsfgrgsrhcaiutmq.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhmb3Vsc2ZncmdzcmhjYWl1dG1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NjA5NTgsImV4cCI6MjEwMTAzNjk1OH0.YSfzB6vQegCd4eJUCwi6ILHaE-Rqe7lUlHSLlvtRzXk";
+
+  // Auto-derived Edge Function URL for this project
+  const EDGE_FUNCTION_URL = SUPABASE_URL + "/functions/v1/send-qr-email";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  // ====================================================
+  // FORM SUBMIT
+  // ====================================================
+
+  const form = document.getElementById("regForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const msgBox = document.getElementById("msgBox");
+
+  function showMsg(el, text, type){
+    el.textContent = text;
+    el.className = "msg show " + type;
+  }
+
+  function uuidv4(){
+    if (crypto.randomUUID) return crypto.randomUUID();
+    // Fallback for older browsers
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
+      (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+    );
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Registering...";
+    msgBox.className = "msg";
+
+    const fullname = document.getElementById("fullname").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const church = document.getElementById("church").value.trim();
+    const school = document.getElementById("school").value.trim();
+    const state = document.getElementById("state").value.trim();
+    const zone = document.getElementById("zone").value.trim();
+
+    if (!fullname || !phone){
+      showMsg(msgBox, "Full name and phone are required.", "error");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Register";
+      return;
+    }
+
+    try {
+
+      const attendeeId = uuidv4();
+
+      // 1. Insert attendee
+      const { data: insertData, error: insertError } = await supabaseClient
+        .from("attendees")
+        .insert({
+          id: attendeeId,
+          fullname, phone, email, church, school, state, zone,
+          status: "Registered"
+        })
+        .select();
+
+      if (insertError) throw insertError;
+
+      const attendeeNumber = insertData[0].attendee_number;
+      const attendeeCode = "GOC26-" + String(attendeeNumber).padStart(5, "0");
+
+      // 2. Save the code back onto the row
+      const { error: updateError } = await supabaseClient
+        .from("attendees")
+        .update({ attendee_code: attendeeCode })
+        .eq("id", attendeeId);
+
+      if (updateError) throw updateError;
+
+      // 3. Generate QR code (encodes the attendee_code)
+      const qrDataUrl = await QRCode.toDataURL(attendeeCode, {
+        width: 500,
+        margin: 1
+      });
+
+      // 4. Upload QR image to Supabase Storage
+      const qrBlob = await (await fetch(qrDataUrl)).blob();
+      const storagePath = attendeeCode + ".png";
+
+      const { error: uploadError } = await supabaseClient
+        .storage
+        .from("qrcodes")
+        .upload(storagePath, qrBlob, {
+          contentType: "image/png",
+          upsert: true
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrlData } = supabaseClient
+        .storage
+        .from("qrcodes")
+        .getPublicUrl(storagePath);
+
+      const qrPublicUrl = publicUrlData.publicUrl;
+
+      // 5. Show result
+      document.getElementById("formSection").classList.add("hide");
+      document.getElementById("resultCode").textContent = attendeeCode;
+      document.getElementById("resultQr").src = qrDataUrl;
+
+      const downloadBtn = document.getElementById("downloadBtn");
+      downloadBtn.href = qrDataUrl;
+      downloadBtn.download = attendeeCode + ".png";
+
+      document.getElementById("resultCard").classList.add("show");
+
+      // 6. Email (best-effort — download still works if this fails)
+      const emailMsg = document.getElementById("emailMsg");
+
+      if (email){
+        try {
+          const resp = await fetch(EDGE_FUNCTION_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+              "apikey": SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({
+              to_email: email,
+              fullname: fullname,
+              attendee_code: attendeeCode,
+              qr_image_url: qrPublicUrl
+            })
+          });
+
+          const result = await resp.json();
+
+          if (result.success){
+            showMsg(emailMsg, "📧 Your QR code was also emailed to " + email + ".", "ok");
+          } else {
+            showMsg(emailMsg, "⚠️ Couldn't email your QR code — please use the download button above.", "error");
+          }
+        } catch (emailErr){
+          showMsg(emailMsg, "⚠️ Couldn't email your QR code — please use the download button above.", "error");
+        }
+      }
+
+    } catch (err){
+      console.error(err);
+      showMsg(msgBox, "Something went wrong: " + (err.message || err), "error");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Register";
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
