@@ -277,7 +277,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.0.3/qrcode.min.js"></script>
 <script>
 
   // ====================================================
@@ -340,7 +340,7 @@
 
     try {
 
-      if (typeof QRCode === "undefined"){
+      if (typeof qrcode === "undefined"){
         throw new Error("QR code library failed to load. Please check your internet connection and try again.");
       }
 
@@ -370,10 +370,10 @@
       if (updateError) throw updateError;
 
       // 3. Generate QR code (encodes the attendee_code)
-      const qrDataUrl = await QRCode.toDataURL(attendeeCode, {
-        width: 500,
-        margin: 1
-      });
+      const qr = qrcode(0, "M");
+      qr.addData(attendeeCode);
+      qr.make();
+      const qrDataUrl = qr.createDataURL(10, 4);
 
       // 4. Upload QR image to Supabase Storage
       const qrBlob = await (await fetch(qrDataUrl)).blob();
