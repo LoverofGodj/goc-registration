@@ -347,54 +347,82 @@
       const attendeeId = uuidv4();
 
       // 1. Insert attendee
-      const { data: insertData, error: insertError } = await supabaseClient
-        .from("attendees")
-        .insert({
-          id: attendeeId,
-          fullname, phone, email, church, school, state, zone,
-          status: "Registered"
-        })
-        .select();
+      let insertData, insertError;
+      try {
+        ({ data: insertData, error: insertError } = await supabaseClient
+          .from("attendees")
+          .insert({
+            id: attendeeId,
+            fullname, phone, email, church, school, state, zone,
+            status: "Registered"
+          })
+          .select());
+      } catch (e) {
+        throw new Error("[Insert step] " + (e.message || e));
+      }
 
-      if (insertError) throw insertError;
+      if (insertError) throw new Error("[Insert step] " + insertError.message);
+
+      if (!insertData || !insertData.length){
+        throw new Error(
+          "[Insert step] No row was returned after insert. This " +
+          "usually means the 'attendees' table is missing a public " +
+          "SELECT policy (needed so the app can read back the new " +
+          "row's attendee_number)."
+        );
+      }
 
       const attendeeNumber = insertData[0].attendee_number;
       const attendeeCode = "GOC26-" + String(attendeeNumber).padStart(5, "0");
 
       // 2. Save the code back onto the row
-      const { error: updateError } = await supabaseClient
-        .from("attendees")
-        .update({ attendee_code: attendeeCode })
-        .eq("id", attendeeId);
+      try {
+        const { error: updateError } = await supabaseClient
+          .from("attendees")
+          .update({ attendee_code: attendeeCode })
+          .eq("id", attendeeId);
 
-      if (updateError) throw updateError;
+        if (updateError) throw updateError;
+      } catch (e) {
+        throw new Error("[Update step] " + (e.message || e));
+      }
 
       // 3. Generate QR code (encodes the attendee_code)
-      const qr = qrcode(0, "M");
-      qr.addData(attendeeCode);
-      qr.make();
-      const qrDataUrl = qr.createDataURL(10, 4);
+      let qrDataUrl;
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(attendeeCode);
+        qr.make();
+        qrDataUrl = qr.createDataURL(10, 4);
+      } catch (e) {
+        throw new Error("[QR generation step] " + (e.message || e));
+      }
 
       // 4. Upload QR image to Supabase Storage
-      const qrBlob = await (await fetch(qrDataUrl)).blob();
-      const storagePath = attendeeCode + ".png";
+      let qrPublicUrl;
+      try {
+        const qrBlob = await (await fetch(qrDataUrl)).blob();
+        const storagePath = attendeeCode + ".png";
 
-      const { error: uploadError } = await supabaseClient
-        .storage
-        .from("qrcodes")
-        .upload(storagePath, qrBlob, {
-          contentType: "image/png",
-          upsert: true
-        });
+        const { error: uploadError } = await supabaseClient
+          .storage
+          .from("qrcodes")
+          .upload(storagePath, qrBlob, {
+            contentType: "image/png",
+            upsert: true
+          });
 
-      if (uploadError) throw uploadError;
+        if (uploadError) throw uploadError;
 
-      const { data: publicUrlData } = supabaseClient
-        .storage
-        .from("qrcodes")
-        .getPublicUrl(storagePath);
+        const { data: publicUrlData } = supabaseClient
+          .storage
+          .from("qrcodes")
+          .getPublicUrl(storagePath);
 
-      const qrPublicUrl = publicUrlData.publicUrl;
+        qrPublicUrl = publicUrlData.publicUrl;
+      } catch (e) {
+        throw new Error("[Storage upload step] " + (e.message || e));
+      }
 
       // 5. Show result
       document.getElementById("formSection").classList.add("hide");
